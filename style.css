@@ -1,0 +1,1484 @@
+@charset "UTF-8";
+
+/*
+ARQUITETURA CSS — ENGENHO AFETUOSA
+1. ROOT
+2. RESET
+3. BASE
+4. ELEMENTOS GLOBAIS
+5. LAYOUT (header, main, footer)
+6. COMPONENTES (cta, menu, overlay, nav, logo)
+7. SECTIONS
+8. ANIMAÇÕES
+9. RESPONSIVIDADE
+*/
+
+/* 1. ROOT */
+
+:root {
+    color-scheme: light;
+
+    --cor-preto: #1D1D1D;
+    --cor-preto-card: #1C1815;
+    --cor-creme: #FAF7F2;
+    --cor-creme-escuro: #F1EADC;
+    --cor-dourado: #B28600;
+    --cor-dourado-claro: #d4a928;
+
+    /* tons de dourado com contraste suficiente sobre fundo claro (acessibilidade) */
+    --cor-dourado-titulo: #A07800;   /* títulos grandes */
+    --cor-dourado-texto: #866400;    /* textos pequenos */
+    --cor-dourado-botao: #967000;    /* fundo dos botões, com texto branco */
+    --cor-dourado-botao-hover: #806000;
+    --cor-texto-claro: #F2EDE3;
+    --cor-texto-claro-dim: rgba(242, 237, 227, 0.85);
+    --cor-texto-escuro: #1A1612;
+    --cor-texto-escuro-dim: rgba(26, 22, 18, 0.85);
+    --cor-branca: #FFFFFF;
+
+    --cor-linha: rgba(26, 22, 18, 0.12);
+
+    /* cores da logo do Viva o Forró (página do evento e banner da home) */
+    --ev-vermelho: #B3121B;
+    --ev-vermelho-escuro: #7A0D12;
+    --ev-amarelo: #F9B10F;
+    --ev-amarelo-claro: #FFC93C;
+    --ev-verde: #0E9C94;
+    --ev-creme: #FFF7E8;
+    --ev-texto: #1E1414;
+
+    --fonte-display: 'Cinzel Decorative', serif;
+    --fonte-elegante: 'Cinzel', serif;
+    --fonte-ui: 'Jost', Arial, sans-serif;
+
+    /* espaço vertical padrão das seções (em cima e embaixo) */
+    --espaco-secao: 72px;
+
+    --transition: 0.3s ease;
+    --radius-global: 16px;
+    --radius-smooth: 8px;
+
+    --shadow-sm: 0 6px 24px rgba(14, 12, 10, 0.10);
+    --shadow-md: 0 10px 36px rgba(14, 12, 10, 0.24);
+    --shadow-lg: 0 24px 70px rgba(14, 12, 10, 0.32);
+}
+
+/* 2. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:focus-visible {
+    outline: 1px solid var(--cor-dourado);
+    outline-offset: 3px;
+}
+
+/* 3. BASE */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fonte-ui);
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.7;
+    background-color: var(--cor-creme);
+    color: var(--cor-texto-escuro);
+}
+
+body.menu-aberto {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+#home {
+    scroll-margin-top: 80px;
+}
+
+/* 4. ELEMENTOS GLOBAIS */
+
+ul {
+    list-style: none;
+}
+
+a {
+    font-family: inherit;
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition);
+}
+
+img {
+    max-width: 100%;
+    height: auto;          /* respeita a proporção mesmo com width/height no HTML */
+    display: block;
+}
+
+button {
+    font-family: inherit;
+}
+
+h2 {
+    font-family: var(--fonte-display);
+}
+
+/* 5. LAYOUT */
+
+/* Header */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--cor-preto);
+    z-index: 980;
+    box-shadow: 0 1px 0 rgba(178, 134, 0, 0.25);
+    transition: box-shadow var(--transition);
+}
+
+.header-logo-link {
+    display: flex;
+    align-items: center;
+}
+
+.header-acoes {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-cta {
+    display: inline-block;
+    padding: 11px 24px;
+    background-color: transparent;
+    border: 1px solid var(--cor-dourado);
+    color: var(--cor-texto-claro);
+    font-family: var(--fonte-ui);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    border-radius: var(--radius-smooth);
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.header-cta:hover {
+    background-color: var(--cor-dourado-botao);
+    border-color: var(--cor-dourado-botao);
+    color: var(--cor-branca);
+}
+
+/* Main */
+
+main {
+    margin-top: 80px;
+}
+
+/* Footer */
+
+.footer {
+    display: flex;
+    justify-content: center;
+    background-color: var(--cor-preto);
+    color: var(--cor-texto-claro);
+    border-top: 1px solid rgba(178, 134, 0, 0.25);
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 1440px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 40px 48px;
+}
+
+.footer-logo-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.footer-info {
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 2;
+    color: var(--cor-texto-claro-dim);
+}
+
+.footer-info a {
+    color: var(--cor-texto-claro);
+    font-weight: 500;
+}
+
+.footer-info a:hover {
+    color: var(--cor-dourado-claro);
+}
+
+.footer-disclaimer {
+    font-size: 0.72rem;
+    color: var(--cor-texto-claro-dim);
+    margin-top: 6px;
+}
+
+.footer-local {
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--cor-texto-claro-dim);
+    letter-spacing: 0.05em;
+}
+
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 10px;
+}
+.footer-social .icone {
+    font-size: 1.15rem;
+    color: var(--cor-texto-claro-dim);
+    transition: color var(--transition), transform var(--transition);
+}
+.footer-social a:hover .icone {
+    color: var(--cor-dourado-claro);
+    transform: translateY(-2px);
+}
+
+/* 6. COMPONENTES */
+
+/* Logo */
+
+.logo-oficial {
+    height: auto;
+    object-fit: contain;
+}
+
+.header-logo {
+    width: 120px;
+    max-height: 60px;
+    display: block;
+}
+
+.icone {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+.icone-whatsapp  { 
+    -webkit-mask-image: url("contato/whatsapp.svg");  mask-image: url("contato/whatsapp.svg"); 
+}
+.icone-instagram { 
+    -webkit-mask-image: url("contato/instagram.svg"); mask-image: url("contato/instagram.svg"); 
+}
+.icone-envelope  { 
+    -webkit-mask-image: url("contato/envelope.svg");  mask-image: url("contato/envelope.svg"); 
+}
+
+.nav-logo {
+    width: 85px;
+    max-height: 45px;
+    display: block;
+}
+
+.footer-logo {
+    width: 130px;
+    max-height: 60px;
+    display: block;
+    opacity: 0.9;
+}
+
+.cta,
+.cta-reservar,
+.cta-como-chegar {
+    display: inline-block;
+    background-color: var(--cor-dourado-botao);
+    color: var(--cor-branca);
+    font-family: var(--fonte-ui);
+    font-weight: 500;
+    text-align: center;
+    border-radius: var(--radius-smooth);
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+.cta:hover,
+.cta-reservar:hover,
+.cta-como-chegar:hover {
+    background-color: var(--cor-dourado-botao-hover);
+    transform: translateY(-2px);
+}
+
+.cta {
+    padding: 16px 32px;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    border: none;
+    cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition), border-color var(--transition), color var(--transition);
+}
+
+/* Menu Hambúrguer */
+
+.menu-hamburguer {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px;
+    transition: transform 0.2s ease;
+}
+
+.menu-hamburguer:hover {
+    transform: translateY(-2px);
+}
+
+.menu-hamburguer:hover .hamburguer-linha {
+    background-color: var(--cor-dourado-claro);
+}
+
+.hamburguer-linha {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background-color: var(--cor-texto-claro);   /* claro, porque o header é escuro */
+    border-radius: 2px;
+    /* cada linha vira uma camada própria, que o navegador encaixa em pixels
+       inteiros da tela: as 3 ficam com a mesma espessura em qualquer zoom */
+    will-change: transform;
+    transition: var(--transition);
+}
+
+.menu-fechar {
+    background: none;
+    border: none;
+    font-size: 1.35rem;
+    cursor: pointer;
+    color: var(--cor-texto-claro-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    transition: color var(--transition);
+}
+
+.menu-fechar:hover {
+    color: var(--cor-dourado-claro);
+}
+
+/* Overlay */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(14, 12, 10, 0.6);
+    z-index: 990;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition);
+}
+
+.menu-overlay.ativo {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Nav */
+
+.nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(300px, 70vw);
+    height: 100dvh;
+    background-color: var(--cor-preto);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    z-index: 1001;
+    box-shadow: var(--shadow-lg);
+}
+
+.nav.ativo {
+    transform: translateX(0);
+}
+
+.nav-header {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(178, 134, 0, 0.2);
+    flex-shrink: 0;
+}
+
+.nav ul {
+    overflow-y: auto;
+    padding: 0;
+}
+
+.nav li a {
+    display: block;
+    padding: 16px 18px;
+    font-family: var(--fonte-ui);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cor-texto-claro-dim);
+    border-bottom: 1px solid rgba(178, 134, 0, 0.15);
+    transition: color var(--transition), padding-left var(--transition);
+}
+
+.nav li a:hover {
+    color: var(--cor-dourado-claro);
+    padding-left: 28px;
+}
+
+.nav-social {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    padding: 24px 20px 32px;
+    margin-top: auto;
+    border-top: 1px solid rgba(178, 134, 0, 0.2);
+    flex-shrink: 0;
+}
+.nav-social .icone {
+    font-size: 1.4rem;
+    color: var(--cor-dourado);
+    transition: color var(--transition), transform var(--transition);
+}
+.nav-social a:hover .icone {
+    color: var(--cor-dourado-claro);
+    transform: translateY(-3px);
+}
+
+/* 7. SECTIONS */
+
+/* Home */
+
+.home {
+    display: flex;
+    /* ocupa a tela toda, descontando o header fixo de 80px */
+    min-height: calc(100vh - 80px);             /* fallback p/ navegadores antigos */
+    min-height: calc(100svh - 80px);
+    background-color: var(--cor-preto);
+    color: var(--cor-texto-claro);
+}
+
+.home-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;           /* texto é o protagonista */
+    align-items: center;
+    gap: clamp(32px, 4vw, 96px);
+    padding-block: clamp(40px, 4vw, 80px);
+    /* respiro lateral fluido; em monitores ultrawide segura o conteúdo em ~2160px */
+    padding-inline: max(clamp(40px, 5vw, 120px), calc((100% - 2160px) / 2));
+}
+
+.home-esquerda {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(26px, 2vw, 40px);
+}
+
+
+
+.home-eyebrow {
+    font-family: var(--fonte-ui);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--cor-dourado);
+    text-transform: uppercase;
+}
+
+.home-eyebrow {
+    font-size: clamp(0.78rem, 0.7vw, 1.05rem);
+}
+
+/* palavra em destaque nos títulos das seções */
+.destaque {
+    color: var(--cor-dourado-titulo);
+}
+
+.home-titulo {
+    font-family: var(--fonte-display);
+    /* acompanha a largura e a altura da tela, o que for menor.
+       Mesma lógica dos outros sites, em escala ~15% menor porque a
+       Cinzel Decorative é bem mais larga que a Playfair Display */
+    font-size: clamp(2.2rem, min(3.35vw, 6.9vh), 5.6rem);
+    font-weight: 400;
+    line-height: 1.18;
+    color: var(--cor-texto-claro);
+    max-width: 11em;
+}
+
+.home-desc {
+    font-family: var(--fonte-ui);
+    font-size: clamp(0.95rem, 1.05vw, 1.6rem);
+    color: var(--cor-texto-claro-dim);
+    line-height: 1.8;
+    max-width: 36em;
+}
+
+.home-ctas {
+    margin-top: 8px;
+}
+
+.home-ctas .cta {
+    font-size: clamp(0.8rem, 0.8vw, 1.1rem);
+    padding: clamp(16px, 1.1vw, 22px) clamp(32px, 2.2vw, 48px);
+    background-color: transparent;
+    color: var(--cor-texto-claro);
+    border: 1px solid rgba(178, 134, 0, 0.9);
+    box-shadow: none;
+}
+
+.home-ctas .cta:hover {
+    background-color: var(--cor-dourado-botao);
+    color: var(--cor-branca);
+    border-color: var(--cor-dourado-botao);
+}
+
+.home-foto-container {
+    width: 100%;
+    height: 100%;
+    /* cresce com a coluna, mas nunca passa de ~60% da altura útil da tela */
+    max-width: calc((100vh - 80px) * 0.6 * 4 / 3);
+    max-width: calc((100svh - 80px) * 0.6 * 4 / 3);
+    margin: 0 auto;
+    padding: 32px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-foto-container img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-global);
+}
+
+/* Visitação */
+
+.visitacao {
+    background-color: var(--cor-creme-escuro);
+    color: var(--cor-texto-escuro);
+    max-width: 100%;
+    padding: var(--espaco-secao) 80px;
+}
+
+/* desktop: o conteúdo é dividido em 65% (texto) e 35% (logo centralizada) */
+.visitacao-conteudo {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 65% 35%;
+    align-items: center;
+}
+
+.visitacao-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+/* logo do Engenho Afetuosa, discreta, ao lado do texto */
+.visitacao-assinatura {
+    display: flex;
+    justify-content: center;
+}
+
+.visitacao-selo {
+    width: 140px;
+    height: auto;
+}
+
+.visitacao-texto h2 { 
+    font-size: 1.875rem;
+    font-weight: 400;
+}
+
+.visitacao-texto p {
+    font-family: var(--fonte-ui);
+    font-size: 0.95rem;
+    color: var(--cor-texto-escuro-dim);
+    line-height: 1.8;
+    margin-bottom: 6px;
+}
+
+/* mesmo tamanho para Reservar experiência, Saiba mais, Ver produtos e Como chegar */
+.cta-reservar,
+.evento-banner-cta,
+.produtos-chamada .cta,
+.cta-como-chegar {
+    width: fit-content;
+    min-width: 256px;                    /* mesma largura do "Reservar experiência" */
+    text-align: center;
+    padding: 16px 32px;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* Localização */
+
+.localizacao {
+    background-color: var(--cor-creme);
+    color: var(--cor-texto-escuro);
+    max-width: 100%;
+    padding: var(--espaco-secao) 80px;
+}
+
+.localizacao-conteudo {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;    /* texto um pouco mais largo que o mapa */
+    gap: 56px;
+    align-items: center;
+}
+
+.localizacao-texto h2 {
+    font-size: 1.875rem;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+/* só o parágrafo de descrição (antes a regra pegava também os textos de endereço) */
+.localizacao-texto > p {
+    font-family: var(--fonte-ui);
+    font-size: 0.95rem;
+    color: var(--cor-texto-escuro-dim);
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.localizacao-detalhes {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.detalhe-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.detalhe-label {
+    font-family: var(--fonte-ui);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cor-dourado-texto);
+}
+
+.detalhe-info {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.localizacao-mapa-card {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background-color: var(--cor-preto);
+    overflow: hidden;
+    border-radius: var(--radius-global);
+    box-shadow: var(--shadow-md);
+}
+
+.localizacao-mapa-card iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Logo do Engenho sem o círculo (fundo transparente) no header, menu e footer */
+
+.header-logo-selo {
+    width: 82px;
+    max-height: 63px;
+}
+
+.nav-logo-selo {
+    width: 64px;
+    max-height: 48px;
+}
+
+.footer-logo-selo {
+    width: 82px;
+    max-height: 63px;
+}
+
+/* Banner do evento (home) */
+
+.evento-banner-secao {
+    background-color: var(--cor-creme);
+    padding: var(--espaco-secao) 80px;
+}
+
+.eventos-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.eventos-header h2 {
+    font-size: 1.875rem;
+    font-weight: 400;
+}
+
+/* mesmo fundo do topo da página do Viva o Forró */
+.evento-banner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 56px;
+    align-items: center;
+    padding: 40px 56px;
+    background-color: var(--ev-vermelho-escuro);
+    color: var(--cor-texto-claro);
+    border-radius: var(--radius-global);
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.evento-banner:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.evento-banner-logo img {
+    width: 100%;
+    height: auto;
+}
+
+.evento-banner-data {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--ev-amarelo);
+}
+
+.evento-banner-texto h3 {
+    font-family: var(--fonte-display);
+    font-size: 2.2rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--cor-texto-claro);
+    margin: 6px 0 14px;
+}
+
+.evento-banner-texto p:not(.evento-banner-data) {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(255, 247, 232, 0.88);
+    max-width: 460px;
+}
+
+.evento-banner-cta {
+    display: inline-block;
+    margin-top: 24px;
+    background-color: var(--ev-amarelo);
+    color: var(--ev-texto);
+    font-weight: 500;
+    border-radius: var(--radius-smooth);
+    transition: background-color var(--transition);
+}
+
+.evento-banner:hover .evento-banner-cta {
+    background-color: var(--ev-amarelo-claro);
+}
+
+/* Conheça nossos produtos (leva para o afetuosa.com.br) */
+
+.produtos-chamada {
+    background-color: var(--cor-creme);
+    color: var(--cor-texto-escuro);
+    padding: var(--espaco-secao) 80px;
+}
+
+.produtos-chamada-conteudo {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;    /* mesma divisão da localização */
+    gap: 56px;
+    align-items: center;
+}
+
+.produtos-chamada-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.produtos-chamada-texto h2 {
+    font-size: 1.875rem;
+    font-weight: 400;
+}
+
+.produtos-chamada-texto p {
+    font-size: 0.95rem;
+    color: var(--cor-texto-escuro-dim);
+    line-height: 1.85;
+    max-width: 480px;
+    margin-bottom: 6px;
+}
+
+.produtos-chamada-foto img {
+    width: 100%;
+    aspect-ratio: 3 / 2;                 /* mesmo tamanho do mapa */
+    object-fit: cover;
+    border-radius: var(--radius-global);
+    box-shadow: var(--shadow-md);
+}
+
+/* Home: mesma largura e divisão das seções de baixo, para a foto
+   ficar do mesmo tamanho do mapa da localização */
+.home-container {
+    max-width: 1360px;                   /* 1200 de conteúdo + 80 de cada lado */
+    margin: 0 auto;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 56px;
+    padding-inline: 80px;
+}
+
+.home-foto-container {
+    max-width: none;
+    height: auto;
+    padding: 0;
+}
+
+.home-foto-container img {
+    aspect-ratio: 3 / 2;
+}
+
+/* Página do evento: logo no topo */
+
+.evento-logo-container {
+    width: 100%;
+    /* acompanha a coluna, mas nunca passa de ~62% da altura útil da tela */
+    max-width: min(440px, calc((100vh - 80px) * 0.62));
+    max-width: min(440px, calc((100svh - 80px) * 0.62));
+    margin: 0 auto;
+    padding: 24px 0;
+}
+
+.evento-logo-container img {
+    width: 100%;
+    height: auto;
+}
+
+/* Programação */
+
+.programacao {
+    background-color: var(--ev-creme);
+    color: var(--ev-texto);
+    padding: var(--espaco-secao) 80px;
+}
+
+.programacao-header,
+.programacao-lista {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.programacao-header {
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(122, 13, 18, 0.18);
+}
+
+.programacao-header h2 {
+    font-size: 1.875rem;
+    font-weight: 400;
+}
+
+.programacao-item {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    gap: 40px;
+    align-items: center;
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(122, 13, 18, 0.18);
+}
+
+.programacao-data {
+    display: flex;
+    flex-direction: column;
+}
+
+.prog-dia {
+    font-family: var(--fonte-display);
+    font-size: 3.2rem;
+    line-height: 1;
+    color: var(--ev-vermelho);           /* vermelho vivo da logo */
+    margin-bottom: 12px;
+}
+
+.prog-mes {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--cor-dourado-texto);
+}
+
+/* nome da atração em destaque, na fonte dos títulos */
+.programacao-info h3 {
+    font-family: var(--fonte-display);
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ev-vermelho);           /* vermelho vivo da logo */
+    margin-bottom: 6px;
+}
+
+.prog-descricao {
+    font-size: 0.92rem;
+    color: rgba(30, 20, 20, 0.8);
+    line-height: 1.7;
+}
+
+/* "Horário em breve" em dourado clarinho */
+.prog-horario {
+    min-width: 160px;                    /* "15h às 17h" do mesmo tamanho de "Horário em breve" */
+    text-align: center;
+    padding: 10px 22px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    color: var(--cor-dourado-texto);
+    background-color: rgba(178, 134, 0, 0.10);
+    border: 1px solid rgba(178, 134, 0, 0.35);
+    border-radius: 999px;
+}
+
+/* Patrocinadores e parceiros */
+
+.apoio {
+    background-color: var(--cor-creme);
+    color: var(--cor-texto-escuro);
+    padding: var(--espaco-secao) 80px;
+    text-align: center;
+}
+
+.apoio-header h2 {
+    font-size: 1.875rem;
+    font-weight: 400;
+    margin-bottom: 36px;
+}
+
+.apoio-logos {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* no computador: logos lado a lado, sem a cópia do carrossel */
+.apoio-lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 32px 64px;
+}
+
+.apoio-copia {
+    display: none;
+}
+
+@keyframes apoio-deslizar {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+.apoio-grupo + .apoio-grupo {
+    margin-top: 64px;
+}
+
+/* cada logo pode ter sua altura (--logo-h) para manter a proporção da arte oficial */
+.apoio-logo {
+    height: var(--logo-h, 72px);
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+}
+
+.apoio-logo-quadrado {
+    border-radius: var(--radius-smooth);
+}
+
+/* Página do evento: cores da logo do Viva o Forró */
+
+.pagina-evento {
+    background-color: var(--ev-creme);
+}
+
+.pagina-evento .header {
+    background-color: var(--ev-vermelho-escuro);
+    box-shadow: 0 1px 0 rgba(249, 177, 15, 0.35);
+}
+
+/* Ingressos do header igual ao "Garanta seu ingresso" do topo */
+.pagina-evento .header-cta {
+    background-color: var(--ev-amarelo);
+    border-color: var(--ev-amarelo);
+    color: var(--ev-texto);
+    font-weight: 600;
+}
+
+.pagina-evento .header-cta:hover {
+    background-color: var(--ev-amarelo-claro);
+    border-color: var(--ev-amarelo-claro);
+    color: var(--ev-texto);
+}
+
+.pagina-evento .destaque {
+    color: var(--cor-dourado-titulo);
+}
+
+/* topo bordô do evento */
+.pagina-evento .home-evento {
+    position: relative;
+    background-color: var(--ev-vermelho-escuro);
+}
+
+
+/* logo do Banco do Nordeste em branco, acima do título */
+.home-patrocinio {
+    height: 44px;
+    width: auto;
+    align-self: flex-start;              /* não estica na coluna do texto */
+}
+
+.pagina-evento .home-eyebrow {
+    color: var(--ev-amarelo);
+}
+
+.pagina-evento .home-desc {
+    color: rgba(255, 247, 232, 0.88);
+}
+
+.pagina-evento .home-ctas .cta {
+    background-color: var(--ev-amarelo);
+    border-color: var(--ev-amarelo);
+    color: var(--ev-texto);
+    font-weight: 600;
+}
+
+.pagina-evento .home-ctas .cta:hover {
+    background-color: var(--ev-amarelo-claro);
+    border-color: var(--ev-amarelo-claro);
+    color: var(--ev-texto);
+}
+
+.pagina-evento .apoio {
+    background-color: var(--ev-creme);
+    color: var(--ev-texto);
+}
+
+/* 8. ANIMAÇÕES */
+
+.animar {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.animar.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 9. RESPONSIVIDADE */
+
+@media (max-width: 1024px) {
+    :root {
+        --espaco-secao: 64px;
+    }
+
+    .home {
+        min-height: auto;
+    }
+
+    .home-container {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 48px;
+        padding: 64px 48px;
+    }
+
+    .home-titulo {
+        font-size: 2.2rem;
+    }
+
+    .evento-banner-secao,
+    .visitacao,
+    .produtos-chamada,
+    .localizacao,
+    .programacao,
+    .apoio {
+        padding: var(--espaco-secao) 48px;
+    }
+
+    .produtos-chamada-conteudo {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 48px;
+    }
+
+    .localizacao-conteudo {
+        gap: 48px;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --espaco-secao: 56px;
+    }
+
+    .header {
+        height: 80px;
+        padding: 0 16px;
+    }
+
+    main {
+        margin-top: 80px;
+    }
+
+    section[id] {
+        scroll-margin-top: 80px;
+    }
+
+    .cta-como-chegar {
+        display: block;
+        margin: 0 auto;
+    }
+
+    .home-container {
+        grid-template-columns: 1fr;
+        padding: 40px 32px;
+        text-align: center;
+        row-gap: 26px;
+    }
+
+    .home-esquerda {
+        align-items: center;            /* centraliza eyebrow, título e subtítulo */
+    }
+
+    .home-foto-container {
+        max-width: 480px;
+        padding: 0;
+    }
+
+    .produtos-chamada-conteudo,
+    .localizacao-conteudo {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .home-titulo {
+        font-size: 2rem;
+        text-align: center;
+    }
+
+    .home-desc{
+        text-align: center;
+    }
+
+    .home-eyebrow {
+        align-self: center;
+    }
+
+    /* no celular o botão de ingressos continua visível (o do header some) */
+    .home-ctas {
+        display: flex;
+        justify-content: center;
+    }
+
+    .evento-banner-secao,
+    .visitacao,
+    .produtos-chamada,
+    .localizacao,
+    .programacao,
+    .apoio {
+        padding: var(--espaco-secao) 32px;
+    }
+
+    /* visitação no celular: logo pequena em cima, tudo centralizado */
+    .visitacao-conteudo {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .visitacao-texto {
+        align-items: center;
+    }
+
+    .visitacao-assinatura {
+        order: -1;
+    }
+
+    .visitacao-selo {
+        width: 72px;
+    }
+
+    .eventos-header h2,
+    .visitacao-texto h2,
+    .produtos-chamada-texto h2,
+    .localizacao-texto h2,
+    .programacao-header h2,
+    .apoio-header h2 {
+        font-size: 1.6rem;           /* Cinzel Decorative é larga: 1.6rem equivale ao 1.9rem dos outros sites */
+    }
+
+    .home-eyebrow {
+        font-size: 0.8rem;
+    }
+
+    .evento-banner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 32px 24px;
+        text-align: center;
+        justify-items: center;
+    }
+
+    .evento-banner-logo img {
+        width: 170px;
+    }
+
+    .evento-banner-texto h3 {
+        font-size: 1.75rem;
+    }
+
+    .evento-banner-texto p:not(.evento-banner-data) {
+        margin: 0 auto;
+    }
+
+    .produtos-chamada-texto {
+        align-items: center;
+        text-align: center;
+    }
+
+    .produtos-chamada-foto {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .evento-logo-container {
+        max-width: 240px;
+        padding: 0;
+    }
+
+    .programacao-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 28px 0;
+    }
+
+    .programacao-data {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 12px;
+    }
+
+    .prog-dia {
+        font-size: 2.4rem;
+        margin-bottom: 0;
+    }
+
+    .programacao-info h3 {
+        font-size: 1.6rem;
+    }
+
+    .prog-horario {
+        width: fit-content;
+    }
+
+    /* celular: patrocinadores e parceiros em carrossel infinito, como no Forrobodó Junino */
+    .apoio-logos {
+        overflow: hidden;
+        margin: 0 -32px;                 /* ocupa a largura toda da tela */
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    .apoio-trilha {
+        display: flex;
+        width: max-content;
+        animation: apoio-deslizar 22s linear infinite;
+    }
+
+    .apoio-lista,
+    .apoio-copia {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 48px;
+        padding-right: 48px;             /* mesmo espaço na emenda entre as duas cópias */
+    }
+
+    .apoio-logo {
+        height: calc(var(--logo-h, 72px) * 0.72);
+        max-width: none;
+        flex-shrink: 0;
+    }
+
+    .localizacao-mapa-card {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    /* botões abaixo da imagem: o bloco de texto "se desfaz" e cada item
+       vira uma linha do grid, que dá para reordenar */
+    .home-esquerda,
+    .produtos-chamada-texto,
+    .localizacao-texto {
+        display: contents;
+    }
+
+    .home-titulo,
+    .home-desc,
+    .home-eyebrow,
+    .home-patrocinio {
+        justify-self: center;
+    }
+
+    .home-patrocinio {
+        height: 36px;
+    }
+
+    .home-direita,
+    .produtos-chamada-foto,
+    .localizacao-mapa-wrap {
+        order: 1;
+    }
+
+    .home-ctas,
+    .produtos-chamada .cta,
+    .cta-como-chegar {
+        order: 2;
+    }
+
+    .home-ctas {
+        margin-top: 0;
+    }
+
+    .produtos-chamada-conteudo,
+    .localizacao-conteudo {
+        row-gap: 0;
+    }
+
+    .produtos-chamada-texto h2 {
+        margin-bottom: 18px;
+    }
+
+    .produtos-chamada-texto p {
+        margin-bottom: 28px;
+    }
+
+    .produtos-chamada .cta {
+        justify-self: center;
+        margin-top: 28px;
+    }
+
+    .cta-como-chegar {
+        margin: 28px auto 0;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .footer-local {
+        text-align: center;
+    }
+
+    .header-cta {
+        display: none;
+    }
+    .footer-logo-wrap {
+    justify-content: center;
+}
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .apoio-logos {
+        margin: 0;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .apoio-trilha {
+        width: auto;
+        animation: none;
+    }
+
+    .apoio-lista {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-right: 0;
+        gap: 24px 40px;
+    }
+
+    .apoio-copia {
+        display: none;
+    }
+}
+
+/* 10. AJUSTES DE ESPAÇAMENTO
+   Ficam no fim do arquivo para valer em todos os tamanhos de tela
+   (as media queries acima redefinem o padding das seções). */
+
+/* Logo depois do topo preto: entre seções da mesma cor o espaço visível
+   é a soma das duas (2x); aqui o topo dobra para ficar igual. */
+.evento-banner-secao,
+.programacao {
+    padding-top: calc(var(--espaco-secao) * 2);
+}
+
+/* Visitação: fundo diferente das vizinhas, então o espaço também dobra
+   em cima e embaixo para não ficar apertada. */
+.visitacao {
+    padding-top: calc(var(--espaco-secao) * 2);
+    padding-bottom: calc(var(--espaco-secao) * 2);
+}

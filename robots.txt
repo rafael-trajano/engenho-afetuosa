@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://engenhoafetuosa.com.br/sitemap.xml
