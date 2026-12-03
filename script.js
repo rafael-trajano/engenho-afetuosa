@@ -128,7 +128,8 @@
         let atual = 0;
 
         function mostrar(indice) {
-            atual = Math.max(0, Math.min(slides.length - 1, indice));
+            // dá a volta: depois do último vem o primeiro, e antes do primeiro vem o último
+            atual = (indice + slides.length) % slides.length;
             // anda até o início do slide (funciona com o espaçamento do computador e do celular)
             trilho.style.transform = 'translateX(-' + (slides[atual].offsetLeft - slides[0].offsetLeft) + 'px)';
             slides.forEach(function (slide, i) {
@@ -136,8 +137,6 @@
                 slide.inert = i !== atual;
                 slide.setAttribute('aria-hidden', i !== atual ? 'true' : 'false');
             });
-            anterior.disabled = atual === 0;
-            proximo.disabled = atual === slides.length - 1;
         }
 
         // se a tela mudar de tamanho, recalcula a posição

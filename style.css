@@ -164,9 +164,10 @@ h2 {
 .header-cta {
     display: inline-block;
     padding: 11px 24px;
-    background-color: transparent;
-    border: 1px solid var(--cor-dourado);
-    color: var(--cor-texto-claro);
+    /* preenchido de dourado (texto branco com contraste suficiente) */
+    background-color: var(--cor-dourado-botao);
+    border: 1px solid var(--cor-dourado-botao);
+    color: var(--cor-branca);
     font-family: var(--fonte-ui);
     font-size: 0.74rem;
     font-weight: 500;
@@ -176,8 +177,8 @@ h2 {
 }
 
 .header-cta:hover {
-    background-color: var(--cor-dourado-botao);
-    border-color: var(--cor-dourado-botao);
+    background-color: var(--cor-dourado-botao-hover);
+    border-color: var(--cor-dourado-botao-hover);
     color: var(--cor-branca);
 }
 
@@ -1408,10 +1409,14 @@ main {
         align-self: center;
     }
 
-    /* no celular o botão de ingressos continua visível (o do header some) */
+    /* celular: o "Ingressos" fica no header (sempre visível), então o botão
+       do topo sai nas duas páginas e a imagem ganha esse espaço */
     .home-ctas {
-        display: flex;
-        justify-content: center;
+        display: none;
+    }
+
+    body:not(.pagina-evento) .home-foto-container img {
+        aspect-ratio: 4 / 3;
     }
 
     .evento-banner-secao,
@@ -1619,8 +1624,14 @@ main {
         text-align: center;
     }
 
+    .header-acoes {
+        gap: 12px;
+    }
+
     .header-cta {
-        display: none;
+        padding: 9px 16px;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
     }
     .footer-logo-wrap {
     justify-content: center;
