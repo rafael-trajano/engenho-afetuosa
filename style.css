@@ -557,16 +557,17 @@ main {
 .home-ctas .cta {
     font-size: clamp(0.8rem, 0.8vw, 1.1rem);
     padding: clamp(16px, 1.1vw, 22px) clamp(32px, 2.2vw, 48px);
-    background-color: transparent;
-    color: var(--cor-texto-claro);
-    border: 1px solid rgba(178, 134, 0, 0.9);
+    /* preenchido de dourado, igual ao "Ingressos" do header */
+    background-color: var(--cor-dourado-botao);
+    color: var(--cor-branca);
+    border: 1px solid var(--cor-dourado-botao);
     box-shadow: none;
 }
 
 .home-ctas .cta:hover {
-    background-color: var(--cor-dourado-botao);
+    background-color: var(--cor-dourado-botao-hover);
     color: var(--cor-branca);
-    border-color: var(--cor-dourado-botao);
+    border-color: var(--cor-dourado-botao-hover);
 }
 
 .home-foto-container {
@@ -1415,9 +1416,6 @@ main {
         display: none;
     }
 
-    body:not(.pagina-evento) .home-foto-container img {
-        aspect-ratio: 4 / 3;
-    }
 
     .evento-banner-secao,
     .visitacao,
