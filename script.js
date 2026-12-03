@@ -114,4 +114,50 @@
     initAnimacoes();
     initHeaderScroll();
     initFaq();
+    initEventosCarrossel();
+
+    // CARROSSEL DOS EVENTOS — um por vez, setas e arrastar no celular
+    function initEventosCarrossel() {
+        const carrossel = document.querySelector('.eventos-carrossel');
+        if (!carrossel) return;
+
+        const trilho = carrossel.querySelector('.eventos-carrossel-trilho');
+        const slides = carrossel.querySelectorAll('.eventos-slide');
+        const anterior = carrossel.querySelector('.eventos-anterior');
+        const proximo = carrossel.querySelector('.eventos-proximo');
+        let atual = 0;
+
+        function mostrar(indice) {
+            atual = Math.max(0, Math.min(slides.length - 1, indice));
+            // anda até o início do slide (funciona com o espaçamento do computador e do celular)
+            trilho.style.transform = 'translateX(-' + (slides[atual].offsetLeft - slides[0].offsetLeft) + 'px)';
+            slides.forEach(function (slide, i) {
+                // o que está fora da tela não recebe foco nem é lido
+                slide.inert = i !== atual;
+                slide.setAttribute('aria-hidden', i !== atual ? 'true' : 'false');
+            });
+            anterior.disabled = atual === 0;
+            proximo.disabled = atual === slides.length - 1;
+        }
+
+        // se a tela mudar de tamanho, recalcula a posição
+        window.addEventListener('resize', function () { mostrar(atual); });
+
+        anterior.addEventListener('click', function () { mostrar(atual - 1); });
+        proximo.addEventListener('click', function () { mostrar(atual + 1); });
+
+        // arrastar para o lado no celular
+        let inicioX = null;
+        trilho.addEventListener('touchstart', function (e) {
+            inicioX = e.touches[0].clientX;
+        }, { passive: true });
+        trilho.addEventListener('touchend', function (e) {
+            if (inicioX === null) return;
+            const diferenca = e.changedTouches[0].clientX - inicioX;
+            if (Math.abs(diferenca) > 40) mostrar(atual + (diferenca < 0 ? 1 : -1));
+            inicioX = null;
+        });
+
+        mostrar(0);
+    }
 }());

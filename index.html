@@ -89,7 +89,7 @@
     </ul>
     <div class="nav-social">
         <a href="https://wa.me/558399048000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="icone icone-whatsapp" aria-hidden="true"></i></a>
-        <a href="https://www.instagram.com/cachacaafetuosa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="icone icone-instagram" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/engenhoafetuosa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="icone icone-instagram" aria-hidden="true"></i></a>
         <a href="mailto:cachacaafetuosa@gmail.com" aria-label="Email"><i class="icone icone-envelope" aria-hidden="true"></i></a>
     </div>
 </nav>
@@ -119,19 +119,56 @@
 <!-- Banner do evento: leva para a página do Viva o Forró -->
 <section id="eventos" class="evento-banner-secao" aria-labelledby="eventos-titulo">
     <div class="eventos-header animar">
-        <h2 id="eventos-titulo">Próximos <span class="destaque">eventos</span></h2>
+        <h2 id="eventos-titulo">Nossos <span class="destaque">eventos</span></h2>
     </div>
-    <a href="viva-o-forro/index.html" class="evento-banner animar">
-        <div class="evento-banner-logo">
-            <img src="imagens/viva-o-forro-logo.webp" srcset="imagens/viva-o-forro-logo-400.webp 400w, imagens/viva-o-forro-logo.webp 573w" sizes="(max-width: 768px) 170px, 280px" width="573" height="586" alt="Logo do Viva o Forró, Afetuosa Musical" loading="lazy">
+
+    <!-- carrossel: um evento por vez. O próximo evento vem primeiro, com o selo -->
+    <div class="eventos-carrossel animar" role="region" aria-roledescription="carrossel" aria-label="Carrossel de eventos">
+        <button type="button" class="eventos-seta eventos-anterior" aria-label="Evento anterior">‹</button>
+        <div class="eventos-carrossel-janela">
+            <div class="eventos-carrossel-trilho">
+                <div class="eventos-slide" role="group" aria-roledescription="slide" aria-label="1 de 3">
+                    <a href="viva-o-forro/index.html" class="evento-banner">
+                        <div class="evento-banner-logo">
+                            <img src="imagens/viva-o-forro-logo.webp" srcset="imagens/viva-o-forro-logo-400.webp 400w, imagens/viva-o-forro-logo.webp 573w" sizes="(max-width: 768px) 170px, 280px" width="573" height="586" alt="Logo do Viva o Forró, Afetuosa Musical" loading="lazy">
+                        </div>
+                        <div class="evento-banner-texto">
+                            <p class="evento-banner-data">11 E 12 DE DEZEMBRO</p>
+                            <h3>Viva o Forró</h3>
+                            <p>Dois dias de festa no Engenho Afetuosa para celebrar o Dia Nacional do Forró. Show de Elba Ramalho na sexta e Pedal no Engenho no sábado.</p>
+                            <span class="evento-banner-cta">SAIBA MAIS</span>
+                        </div>
+                    </a>
+                    </div>
+                <div class="eventos-slide" role="group" aria-roledescription="slide" aria-label="2 de 3">
+                    <a href="https://www.forrobodojunino.com.br/" class="evento-banner evento-banner-forrobodo" target="_blank" rel="noopener noreferrer">
+                        <div class="evento-banner-logo">
+                            <img src="imagens/evento-forrobodo-logo.webp" srcset="imagens/evento-forrobodo-logo-400.webp 400w, imagens/evento-forrobodo-logo.webp 560w" sizes="(max-width: 768px) 240px, 280px" width="560" height="370" alt="Logo do Forrobodó Junino" loading="lazy">
+                        </div>
+                        <div class="evento-banner-texto">
+                            <p class="evento-banner-data">JUNHO E JULHO DE 2026</p>
+                            <h3>Forrobodó Junino</h3>
+                            <p>O São João do Engenho Afetuosa, com forró, comidas típicas e cultura nordestina durante os fins de semana de junho e julho.</p>
+                            <span class="evento-banner-cta">VER SITE DO EVENTO<span class="sr-only"> (abre o site do Forrobodó Junino)</span></span>
+                        </div>
+                    </a>
+                    </div>
+                <div class="eventos-slide" role="group" aria-roledescription="slide" aria-label="3 de 3">
+                    <div class="evento-banner evento-banner-cavalgada">
+                        <div class="evento-banner-logo">
+                            <img src="imagens/evento-cavalgada-logo.webp" srcset="imagens/evento-cavalgada-logo-400.webp 400w, imagens/evento-cavalgada-logo.webp 560w" sizes="(max-width: 768px) 240px, 280px" width="560" height="277" alt="Arte da 11ª Cavalgada Junina" loading="lazy">
+                        </div>
+                        <div class="evento-banner-texto">
+                            <p class="evento-banner-data">4 DE JULHO DE 2026</p>
+                            <h3>11ª Cavalgada Junina</h3>
+                            <p>A cavalgada saiu do Engenho Afetuosa, em Lagoa Seca, rumo ao Clube Campestre, na programação do São João de Campina Grande.</p>
+                        </div>
+                    </div>
+                    </div>
+            </div>
         </div>
-        <div class="evento-banner-texto">
-            <p class="evento-banner-data">11 E 12 DE DEZEMBRO</p>
-            <h3>Viva o Forró</h3>
-            <p>Dois dias de festa no Engenho Afetuosa para celebrar o Dia Nacional do Forró. Show de Elba Ramalho na sexta e Pedal no Engenho no sábado.</p>
-            <span class="evento-banner-cta">SAIBA MAIS</span>
-        </div>
-    </a>
+        <button type="button" class="eventos-seta eventos-proximo" aria-label="Próximo evento">›</button>
+    </div>
 </section>
 
 <section id="visitacao" class="visitacao" aria-labelledby="visitacao-titulo">
@@ -206,7 +243,7 @@
         <div class="footer-info">
             <div class="footer-social">
                 <a href="https://wa.me/558399048000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="icone icone-whatsapp" aria-hidden="true"></i></a>
-                <a href="https://www.instagram.com/cachacaafetuosa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="icone icone-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/engenhoafetuosa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="icone icone-instagram" aria-hidden="true"></i></a>
                 <a href="mailto:cachacaafetuosa@gmail.com" aria-label="Email"><i class="icone icone-envelope" aria-hidden="true"></i></a>
             </div>
             <p>© 2026 Engenho Afetuosa — Todos os direitos reservados</p>
