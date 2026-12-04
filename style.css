@@ -1322,14 +1322,6 @@ main {
     flex-shrink: 0;
 }
 
-/* selo de patrocínio + marca do Governo do Brasil: mais próximos, formando um conjunto */
-#patrocinadores .apoio-conjunto {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-shrink: 0;
-}
-
 /* quem prefere menos movimento vê as logos paradas, lado a lado */
 @media (prefers-reduced-motion: reduce) {
     #patrocinadores .apoio-logos {
@@ -1481,6 +1473,22 @@ main {
     .home-titulo {
         font-size: 2rem;
         text-align: center;
+    }
+
+    /* celular: o topo (escuro no Engenho, bordô no Viva o Forró) ocupa a tela
+       toda abaixo do header, com o conteúdo centralizado na vertical */
+    .home {
+        min-height: calc(100vh - 80px);
+        min-height: calc(100svh - 80px);
+    }
+
+    .home-container {
+        align-content: center;
+    }
+
+    /* nome do evento um pouco maior */
+    .pagina-evento .home-titulo {
+        font-size: clamp(2.2rem, 10.5vw, 2.6rem);
     }
 
     .home-desc{
