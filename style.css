@@ -826,6 +826,62 @@ main {
     background-color: var(--ev-amarelo-claro);
 }
 
+/* banner do Viva o Forró: "BNDES apresenta" em cima e patrocinadores embaixo */
+.evento-banner {
+    align-content: center;               /* banners esticados no carrossel: sobra vai em cima e embaixo */
+}
+
+.evento-banner-apresenta {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.evento-banner-apresenta img {
+    height: 26px;
+    width: auto;
+}
+
+.evento-banner-apresenta span {
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--cor-texto-claro);
+}
+
+.evento-banner-patrocinios {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    align-content: center;               /* com altura igual às outras faixas, as linhas ficam juntas no meio */
+    gap: 14px 20px;
+    padding: 16px 20px;
+    background-color: #FFFFFF;
+    border-radius: var(--radius-smooth);
+}
+
+.evento-banner-patrocinios img {
+    height: var(--h, 28px);
+    width: auto;
+}
+
+/* banners do carrossel: faixa de patrocinadores sempre colada na base,
+   para ficar na mesma altura nos três */
+.eventos-slide .evento-banner {
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
+}
+
+/* logo do Forrobodó Junino um pouco menor no banner */
+.evento-banner-forrobodo .evento-banner-logo img {
+    width: 80%;
+    margin: 0 auto;
+    display: block;
+}
+
 /* texto só para leitores de tela */
 .sr-only {
     position: absolute;
@@ -1002,9 +1058,63 @@ main {
         font-size: 3rem;
     }
 
-    .evento-banner-forrobodo .evento-banner-logo img,
     .evento-banner-cavalgada .evento-banner-logo img {
         width: 240px;
+    }
+
+    .evento-banner-forrobodo .evento-banner-logo img {
+        width: 200px;
+    }
+
+    .evento-banner-apresenta {
+        justify-content: center;
+    }
+
+    /* celular: conteúdo dos banners alinhado pelo topo e logos numa área
+       de mesma altura, para tudo ficar na mesma linha ao passar de um para outro */
+    .eventos-slide .evento-banner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .eventos-slide .evento-banner-texto {
+        width: 100%;
+    }
+
+    .eventos-slide .evento-banner-patrocinios {
+        margin-top: auto;               /* faixa colada na base nos três banners */
+        width: 100%;
+    }
+
+    .eventos-slide .evento-banner-logo {
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* celular: descrição dos banners um pouco menor */
+    .eventos-slide .evento-banner-texto p:not(.evento-banner-data):not(.evento-banner-apresenta) {
+        font-size: 0.88rem;
+        line-height: 1.7;
+    }
+
+
+
+    .evento-banner-patrocinios {
+        gap: 12px 20px;
+        padding: 14px 16px;
+    }
+
+    .evento-banner-patrocinios img {
+        height: calc(var(--h, 28px) * 0.85);
+    }
+
+    /* Caixa é uma logo larga e pesada: um pouco menor no celular */
+    .evento-banner-patrocinios .patrocinio-caixa {
+        height: 22px;
     }
 }
 

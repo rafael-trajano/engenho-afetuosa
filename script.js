@@ -139,8 +139,19 @@
             });
         }
 
-        // se a tela mudar de tamanho, recalcula a posição
-        window.addEventListener('resize', function () { mostrar(atual); });
+        // faixas brancas de patrocinadores com a mesma altura em todos os banners
+        const faixas = carrossel.querySelectorAll('.evento-banner-patrocinios');
+        function igualarFaixas() {
+            faixas.forEach(function (f) { f.style.minHeight = ''; });
+            let maior = 0;
+            faixas.forEach(function (f) { maior = Math.max(maior, f.offsetHeight); });
+            faixas.forEach(function (f) { f.style.minHeight = maior + 'px'; });
+        }
+        igualarFaixas();
+        window.addEventListener('load', igualarFaixas);
+
+        // se a tela mudar de tamanho, recalcula a posição e as faixas
+        window.addEventListener('resize', function () { igualarFaixas(); mostrar(atual); });
 
         anterior.addEventListener('click', function () { mostrar(atual - 1); });
         proximo.addEventListener('click', function () { mostrar(atual + 1); });
