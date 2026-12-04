@@ -6,13 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Engenho Afetuosa">
     <meta name="theme-color" content="#7A0D12">
-    <meta name="description" content="Viva o Forró: dois dias de festa no Engenho Afetuosa, em Lagoa Seca - PB, para celebrar o Dia Nacional do Forró. Show de Elba Ramalho no dia 11 e Pedal no Engenho no dia 12 de dezembro.">
+    <meta name="description" content="Viva o Forró: dois dias de festa no Engenho Afetuosa, em Lagoa Seca - PB, para celebrar o Dia Nacional do Forró. Shows de Elba Ramalho e Capilé no dia 11 e Pedal no Engenho no dia 12 de dezembro.">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Viva o Forró | 11 e 12 de dezembro no Engenho Afetuosa">
     <meta property="og:type" content="website">
-    <meta property="og:description" content="Show de Elba Ramalho no dia 11 e Pedal no Engenho no dia 12 de dezembro, no Engenho Afetuosa, em Lagoa Seca - PB.">
+    <meta property="og:description" content="Shows de Elba Ramalho e Capilé no dia 11 e Pedal no Engenho no dia 12 de dezembro, no Engenho Afetuosa, em Lagoa Seca - PB.">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:url" content="https://engenhoafetuosa.com.br/viva-o-forro/">
     <meta property="og:image" content="https://engenhoafetuosa.com.br/imagens/viva-o-forro-link.webp">
@@ -47,13 +47,13 @@
       "image":"https://engenhoafetuosa.com.br/imagens/viva-o-forro-link.webp",
       "startDate":"2026-12-11T19:00:00-03:00",
       "endDate":"2026-12-12",
-      "description":"Dois dias de festa no Engenho Afetuosa para celebrar o Dia Nacional do Forró, com show de Elba Ramalho e o Pedal no Engenho.",
+      "description":"Dois dias de festa no Engenho Afetuosa para celebrar o Dia Nacional do Forró, com shows de Elba Ramalho e Capilé e o Pedal no Engenho.",
       "eventStatus":"https://schema.org/EventScheduled",
       "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
-      "performer":{
-        "@type":"Person",
-        "name":"Elba Ramalho"
-      },
+      "performer":[
+        {"@type":"Person","name":"Elba Ramalho"},
+        {"@type":"Person","name":"Capilé"}
+      ],
       "location":{
         "@type":"Place",
         "name":"Engenho Afetuosa",
@@ -119,9 +119,9 @@
 <section id="home" class="home home-evento" aria-label="Viva o Forró">
     <div class="home-container">
         <div class="home-esquerda">
-            <img src="../imagens/logo-banco-do-nordeste-branca.webp" width="260" height="96" alt="Banco do Nordeste" class="home-patrocinio animar">
+            <p class="home-apresenta animar"><img src="../imagens/logo-bndes-branca.webp" width="735" height="160" alt="BNDES" class="home-patrocinio"><span>apresenta</span></p>
             <h1 class="home-titulo animar">Viva o Forró</h1>
-            <p class="home-desc animar">Dias 11 e 12 de dezembro, no Engenho Afetuosa, em Lagoa Seca - PB, com show de Elba Ramalho no dia 11.</p>
+            <p class="home-desc animar">Dias 11 e 12 de dezembro, no Engenho Afetuosa, em Lagoa Seca - PB, com show de Elba Ramalho e Capilé no dia 11.</p>
             <div class="home-ctas animar">
                 <!-- INGRESSOS: trocar pelo link de venda quando existir -->
                 <a href="#programacao" class="cta link-ingressos">GARANTA SEU INGRESSO</a>
@@ -148,8 +148,8 @@
                 <span class="prog-mes">DEZEMBRO / SEXTA</span>
             </div>
             <div class="programacao-info">
-                <h3>Elba Ramalho</h3>
-                <p class="prog-descricao">Show de abertura do Viva o Forró.</p>
+                <h3>Elba Ramalho e Capilé</h3>
+                <p class="prog-descricao">Shows de abertura do Viva o Forró.</p>
             </div>
             <span class="prog-horario">A partir das 19h</span>
         </div>
@@ -175,18 +175,20 @@
             <h2>Nossos <span class="destaque">patrocinadores</span></h2>
         </div>
         <div class="apoio-logos animar">
-            <!-- altura de cada logo ajustada para todos terem mais ou menos o mesmo tamanho visual -->
+            <!-- patrocinadores: todos com 200px de largura (mínimo do manual do selo de patrocínio) -->
             <div class="apoio-trilha">
                 <div class="apoio-lista">
+                    <img width="735" height="160" src="../imagens/logo-bndes.webp" alt="BNDES" style="--logo-h: 38px" class="apoio-logo" loading="lazy">
                     <img width="383" height="144" src="../imagens/logo-banco-do-nordeste.webp" alt="Banco do Nordeste" style="--logo-h: 54px" class="apoio-logo" loading="lazy">
-                    <img width="177" height="124" src="../imagens/logo-tem-patrocinio.webp" alt="Tem patrocínio, tem Governo do Brasil" style="--logo-h: 62px" class="apoio-logo" loading="lazy">
+                    <img width="400" height="281" src="../imagens/selo-bndes-governo.webp" alt="Tem patrocínio BNDES, tem Governo do Brasil" class="apoio-logo" loading="lazy">
                     <img width="211" height="93" src="../imagens/logo-governo-do-brasil.webp" alt="Governo do Brasil, do lado do povo brasileiro" style="--logo-h: 60px" class="apoio-logo" loading="lazy">
                     <img width="220" height="144" src="../imagens/logo-sejel-campina-grande.webp" alt="SEJEL, Secretaria de Esporte, Juventude e Lazer, Prefeitura de Campina Grande" style="--logo-h: 62px" class="apoio-logo" loading="lazy">
                 </div>
                 <!-- cópia para o carrossel infinito do celular -->
                 <div class="apoio-lista apoio-copia" aria-hidden="true">
+                    <img width="735" height="160" src="../imagens/logo-bndes.webp" alt="" style="--logo-h: 38px" class="apoio-logo" loading="lazy">
                     <img width="383" height="144" src="../imagens/logo-banco-do-nordeste.webp" alt="" style="--logo-h: 54px" class="apoio-logo" loading="lazy">
-                    <img width="177" height="124" src="../imagens/logo-tem-patrocinio.webp" alt="" style="--logo-h: 62px" class="apoio-logo" loading="lazy">
+                    <img width="400" height="281" src="../imagens/selo-bndes-governo.webp" alt="" class="apoio-logo" loading="lazy">
                     <img width="211" height="93" src="../imagens/logo-governo-do-brasil.webp" alt="" style="--logo-h: 60px" class="apoio-logo" loading="lazy">
                     <img width="220" height="144" src="../imagens/logo-sejel-campina-grande.webp" alt="" style="--logo-h: 62px" class="apoio-logo" loading="lazy">
                 </div>

@@ -1273,6 +1273,40 @@ main {
     align-self: flex-start;              /* não estica na coluna do texto */
 }
 
+/* "BNDES apresenta" no topo do evento */
+.home-apresenta {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    align-self: flex-start;
+    margin: 0;
+}
+
+.home-apresenta span {
+    font-family: var(--fonte-ui);
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--cor-texto-claro);
+    padding-bottom: 2px;
+}
+
+/* patrocinadores: todas as logos com 200px de largura, o mínimo do manual
+   do selo de patrocínio do Governo Federal (vale no computador e no celular) */
+#patrocinadores .apoio-logos {
+    max-width: 1200px;
+}
+
+#patrocinadores .apoio-lista {
+    column-gap: clamp(16px, 2vw, 40px);  /* as 5 cabem numa linha a partir de ~1250px */
+}
+
+#patrocinadores .apoio-logo {
+    width: 200px;
+    height: auto;
+}
+
 .pagina-evento .home-eyebrow {
     color: var(--ev-amarelo);
 }
@@ -1572,6 +1606,16 @@ main {
     .home-patrocinio {
         height: 36px;
     }
+
+    .home-apresenta {
+        justify-self: center;
+        align-self: center;
+    }
+
+    .home-apresenta span {
+        font-size: 1rem;
+    }
+
 
     .home-direita,
     .produtos-chamada-foto,
