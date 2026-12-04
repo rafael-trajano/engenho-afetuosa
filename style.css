@@ -1268,7 +1268,7 @@ main {
 
 /* logo do Banco do Nordeste em branco, acima do título */
 .home-patrocinio {
-    height: 44px;
+    height: 32px;
     width: auto;
     align-self: flex-start;              /* não estica na coluna do texto */
 }
@@ -1284,7 +1284,7 @@ main {
 
 .home-apresenta span {
     font-family: var(--fonte-ui);
-    font-size: 1.15rem;
+    font-size: 1rem;
     font-weight: 400;
     letter-spacing: 0.04em;
     line-height: 1;
@@ -1292,19 +1292,66 @@ main {
     padding-bottom: 2px;
 }
 
-/* patrocinadores: todas as logos com 200px de largura, o mínimo do manual
-   do selo de patrocínio do Governo Federal (vale no computador e no celular) */
+/* patrocinadores: carrossel infinito também no computador, todos lado a lado.
+   O selo de patrocínio fica com 200px de largura (mínimo do manual do Governo Federal) */
 #patrocinadores .apoio-logos {
     max-width: 1200px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-#patrocinadores .apoio-lista {
-    column-gap: clamp(16px, 2vw, 40px);  /* as 5 cabem numa linha a partir de ~1250px */
+#patrocinadores .apoio-trilha {
+    display: flex;
+    width: max-content;
+    animation: apoio-deslizar 30s linear infinite;
+}
+
+#patrocinadores .apoio-lista,
+#patrocinadores .apoio-copia {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 64px;
+    padding-right: 64px;                 /* mesmo espaço na emenda entre as duas cópias */
 }
 
 #patrocinadores .apoio-logo {
-    width: 200px;
+    width: var(--logo-w, 200px);
     height: auto;
+    flex-shrink: 0;
+}
+
+/* selo de patrocínio + marca do Governo do Brasil: mais próximos, formando um conjunto */
+#patrocinadores .apoio-conjunto {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+/* quem prefere menos movimento vê as logos paradas, lado a lado */
+@media (prefers-reduced-motion: reduce) {
+    #patrocinadores .apoio-logos {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    #patrocinadores .apoio-trilha {
+        width: auto;
+        animation: none;
+    }
+
+    #patrocinadores .apoio-lista {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-right: 0;
+        gap: 24px 40px;
+    }
+
+    #patrocinadores .apoio-copia {
+        display: none;
+    }
 }
 
 .pagina-evento .home-eyebrow {
@@ -1577,6 +1624,12 @@ main {
         padding-right: 48px;             /* mesmo espaço na emenda entre as duas cópias */
     }
 
+    #patrocinadores .apoio-lista,
+    #patrocinadores .apoio-copia {
+        gap: 40px;
+        padding-right: 40px;
+    }
+
     .apoio-logo {
         height: calc(var(--logo-h, 72px) * 0.72);
         max-width: none;
@@ -1604,7 +1657,7 @@ main {
     }
 
     .home-patrocinio {
-        height: 36px;
+        height: 28px;
     }
 
     .home-apresenta {
@@ -1613,7 +1666,7 @@ main {
     }
 
     .home-apresenta span {
-        font-size: 1rem;
+        font-size: 0.9rem;
     }
 
 
