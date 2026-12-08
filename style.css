@@ -1171,25 +1171,37 @@ main {
     background-color: #22577F;
 }
 
-/* logo do Banco do Nordeste em cima do nome, como na arte do evento */
-.evento-banner-marca {
-    margin-bottom: 14px;
+/* logo do Banco do Nordeste no Pedal (sem "apresenta"): mais alta que a do BNDES */
+.evento-banner-apresenta-bnb img {
+    height: 40px;
 }
 
-.evento-banner-marca img {
-    display: block;
-    height: 40px;
-    width: auto;
+/* banners só com a logo do evento: o título fica só para leitores de tela e Google.
+   Computador: "apresenta" em cima do texto */
+.eventos-slide .evento-banner-apresenta {
+    margin-bottom: 16px;
+    height: 40px;                        /* mesma altura com BNDES ou Banco do Nordeste */
 }
 
 @media (max-width: 768px) {
-    .evento-banner .evento-banner-texto p.evento-banner-marca {
-        margin: 0 auto 14px;
+    /* celular: "BNDES apresenta" e "Banco do Nordeste apresenta" acima da logo do evento.
+       O bloco de texto "se desfaz" para os itens poderem trocar de ordem */
+    .eventos-slide .evento-banner-texto {
+        display: contents;
     }
 
-    .evento-banner-marca img {
-        height: 48px;
-        margin: 0 auto;
+    .eventos-slide .evento-banner-apresenta {
+        order: -1;
+        margin: 0 0 -8px;
+        height: 44px;                    /* mesma altura com BNDES ou Banco do Nordeste: botões alinhados */
+    }
+
+    .evento-banner-apresenta-bnb img {
+        height: 44px;
+    }
+
+    .eventos-slide .evento-banner-cta {
+        margin-top: 0;
     }
 }
 
@@ -1203,8 +1215,12 @@ main {
 }
 
 @media (max-width: 768px) {
+    /* logo do Pedal com a mesma altura da logo do Viva o Forró (cerca de 174px) */
     .evento-banner-pedal .evento-banner-logo img {
-        width: 240px;
+        width: auto;
+        height: 174px;
+        max-width: 100%;
+        object-fit: contain;
     }
 }
 
@@ -1265,7 +1281,6 @@ main {
 .imprensa-linha-fina {
     font-size: 0.95rem;
     line-height: 1.75;
-    font-style: italic;
     font-weight: 400;
     color: rgba(30, 20, 20, 0.88);
     max-width: 760px;
@@ -1606,24 +1621,25 @@ main {
     line-height: 1.7;
 }
 
-/* botões da programação (Garantir mesa e Fazer inscrição), iguais ao Ingressos do header */
+/* botões da programação (Garantir mesa e Fazer inscrição): pílula no dourado
+   do Engenho, mesmo tom do título e das datas da programação */
 .prog-botao {
     justify-self: end;
     min-width: 180px;
     text-align: center;
     padding: 14px 24px;
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.12em;
     white-space: nowrap;
-    color: var(--ev-texto);
-    background-color: var(--ev-amarelo);   /* mesmo amarelo do Ingressos do header e do botão do topo */
-    border-radius: var(--radius-smooth);   /* mesmo formato do Ingressos do header */
+    color: var(--cor-branca);
+    background-color: var(--cor-dourado-botao);
+    border-radius: 999px;
     transition: background-color var(--transition);
 }
 
 .prog-botao:hover {
-    background-color: var(--ev-amarelo-claro);
+    background-color: var(--cor-dourado-botao-hover);
 }
 
 /* Patrocinadores e parceiros */
