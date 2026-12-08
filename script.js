@@ -171,3 +171,17 @@
         mostrar(0);
     }
 }());
+
+// Na imprensa: "Fechar matéria" no fim do texto fecha o card e volta para o título
+(function () {
+    document.querySelectorAll('.imprensa-fechar').forEach(function (botao) {
+        botao.addEventListener('click', function () {
+            const materia = botao.closest('details');
+            const card = botao.closest('.imprensa-item');
+            materia.open = false;
+            const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            card.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
+            materia.querySelector('summary').focus({ preventScroll: true });
+        });
+    });
+}());

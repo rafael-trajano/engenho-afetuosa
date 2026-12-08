@@ -1166,6 +1166,293 @@ main {
     }
 }
 
+/* Pedal no Engenho: azul do céu e amarelo da arte do evento */
+.evento-banner-pedal {
+    background-color: #22577F;
+}
+
+/* logo do Banco do Nordeste em cima do nome, como na arte do evento */
+.evento-banner-marca {
+    margin-bottom: 14px;
+}
+
+.evento-banner-marca img {
+    display: block;
+    height: 40px;
+    width: auto;
+}
+
+@media (max-width: 768px) {
+    .evento-banner .evento-banner-texto p.evento-banner-marca {
+        margin: 0 auto 14px;
+    }
+
+    .evento-banner-marca img {
+        height: 48px;
+        margin: 0 auto;
+    }
+}
+
+.evento-banner-pedal .evento-banner-cta {
+    background-color: #FCD904;
+    color: #1E1414;
+}
+
+.evento-banner-pedal:hover .evento-banner-cta {
+    background-color: #FFE54D;
+}
+
+@media (max-width: 768px) {
+    .evento-banner-pedal .evento-banner-logo img {
+        width: 240px;
+    }
+}
+
+/* Na imprensa: cards com a matéria completa abrindo dentro (details/summary) */
+.imprensa {
+    background-color: var(--ev-creme);
+    color: var(--ev-texto);
+    padding: var(--espaco-secao) 80px 0;
+}
+
+.imprensa-header,
+.imprensa-lista {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.imprensa-header {
+    margin-bottom: 32px;
+}
+
+.imprensa-header h2 {
+    font-size: 1.875rem;
+    font-weight: 400;
+}
+
+.imprensa-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.imprensa-item {
+    padding: 36px 40px;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(122, 13, 18, 0.12);
+    border-radius: var(--radius-global);
+    scroll-margin-top: 100px;
+}
+
+.imprensa-rotulo {
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--cor-dourado-texto);
+}
+
+.imprensa-item h3 {
+    font-family: var(--fonte-ui);
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ev-vermelho-escuro);
+    margin: 10px 0 10px;
+    max-width: 760px;
+    text-wrap: balance;
+}
+
+.imprensa-linha-fina {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    font-style: italic;
+    font-weight: 400;
+    color: rgba(30, 20, 20, 0.88);
+    max-width: 760px;
+}
+
+/* botão de abrir/fechar, no mesmo formato do horário da programação */
+.imprensa-materia summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 12px 24px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ev-vermelho-escuro);
+    border: 1px solid rgba(122, 13, 18, 0.4);
+    border-radius: 999px;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.imprensa-materia summary::-webkit-details-marker {
+    display: none;
+}
+
+.imprensa-materia summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--transition);
+}
+
+.imprensa-materia[open] summary::after {
+    transform: translateY(2px) rotate(-135deg);
+}
+
+.imprensa-materia summary:hover {
+    background-color: var(--ev-vermelho-escuro);
+    color: var(--ev-creme);
+}
+
+.imprensa-fechada,
+.imprensa-materia[open] .imprensa-abrir {
+    display: none;
+}
+
+.imprensa-materia[open] .imprensa-fechada {
+    display: inline;
+}
+
+.imprensa-corpo {
+    max-width: 760px;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(122, 13, 18, 0.12);
+    animation: imprensa-abrir 0.35s ease;
+}
+
+@keyframes imprensa-abrir {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+}
+
+.imprensa-corpo p {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: rgba(30, 20, 20, 0.85);
+    margin-bottom: 16px;
+}
+
+.imprensa-corpo h4 {
+    font-family: var(--fonte-ui);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ev-vermelho-escuro);
+    margin: 28px 0 10px;
+}
+
+.imprensa-corpo a {
+    color: var(--ev-vermelho);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* serviço em destaque, como no fim do release */
+.imprensa-servico {
+    margin: 28px 0 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(122, 13, 18, 0.12);
+}
+
+.imprensa-servico h4 {
+    margin: 0 0 4px;
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cor-dourado-texto);
+}
+
+.imprensa-corpo .imprensa-servico-nome {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ev-vermelho-escuro);
+    margin-bottom: 10px;
+}
+
+.imprensa-servico ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: rgba(30, 20, 20, 0.85);
+}
+
+.imprensa-servico strong {
+    font-weight: 500;
+    color: var(--ev-texto);
+}
+
+.imprensa-corpo .imprensa-nota,
+.imprensa-corpo .imprensa-assinatura {
+    font-size: 0.85rem;
+    color: rgba(30, 20, 20, 0.7);
+    margin-bottom: 6px;
+}
+
+.imprensa-corpo .imprensa-nota {
+    font-style: italic;
+}
+
+.imprensa-fechar {
+    margin-top: 18px;
+    padding: 0;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ev-vermelho-escuro);
+    cursor: pointer;
+}
+
+.imprensa-fechar:hover {
+    color: var(--ev-vermelho);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .imprensa-corpo {
+        animation: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .imprensa {
+        padding: var(--espaco-secao) 32px 0;
+    }
+
+    .imprensa-header {
+        margin-bottom: 24px;
+    }
+
+    .imprensa-header h2 {
+        font-size: 1.6rem;
+    }
+
+    .imprensa-item {
+        padding: 28px 22px;
+    }
+
+    .imprensa-item h3 {
+        font-size: 1.15rem;
+    }
+
+}
+
 /* Conheça nossos produtos (leva para o afetuosa.com.br) */
 
 .produtos-chamada {
@@ -1273,7 +1560,7 @@ main {
 
 .programacao-item {
     display: grid;
-    grid-template-columns: 180px 1fr auto;
+    grid-template-columns: 180px 1fr 180px;
     gap: 40px;
     align-items: center;
     padding: 40px 0;
@@ -1319,19 +1606,24 @@ main {
     line-height: 1.7;
 }
 
-/* "Horário em breve" em dourado clarinho */
-.prog-horario {
-    min-width: 160px;                    /* "15h às 17h" do mesmo tamanho de "Horário em breve" */
+/* botões da programação (Garantir mesa e Fazer inscrição), iguais ao Ingressos do header */
+.prog-botao {
+    justify-self: end;
+    min-width: 180px;
     text-align: center;
-    padding: 10px 22px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
+    padding: 14px 24px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     white-space: nowrap;
-    color: var(--cor-dourado-texto);
-    background-color: rgba(178, 134, 0, 0.10);
-    border: 1px solid rgba(178, 134, 0, 0.35);
-    border-radius: 999px;
+    color: var(--ev-texto);
+    background-color: var(--ev-amarelo);   /* mesmo amarelo do Ingressos do header e do botão do topo */
+    border-radius: var(--radius-smooth);   /* mesmo formato do Ingressos do header */
+    transition: background-color var(--transition);
+}
+
+.prog-botao:hover {
+    background-color: var(--ev-amarelo-claro);
 }
 
 /* Patrocinadores e parceiros */
@@ -1764,8 +2056,9 @@ main {
         font-size: 1.6rem;
     }
 
-    .prog-horario {
-        width: fit-content;
+    .prog-botao {
+        justify-self: start;
+        margin-top: 4px;
     }
 
     /* celular: patrocinadores e parceiros em carrossel infinito, como no Forrobodó Junino */
