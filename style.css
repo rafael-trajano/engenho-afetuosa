@@ -234,6 +234,13 @@ main {
     margin-top: 6px;
 }
 
+/* crédito do desenvolvedor, discreto como o aviso acima */
+.footer-credito {
+    font-size: 0.72rem;
+    color: var(--cor-texto-claro-dim);
+    margin-top: 4px;
+}
+
 .footer-local {
     text-align: right;
     font-size: 0.8rem;
