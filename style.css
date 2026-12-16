@@ -1693,6 +1693,33 @@ main {
     height: 112px;
 }
 
+/* régua de patrocinadores no fim de cada matéria (contrapartida dos patrocinadores) */
+.imprensa-patrocinios {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(122, 13, 18, 0.12);
+}
+
+.imprensa-patrocinios img {
+    height: calc(var(--h, 28px) * 0.9);
+    width: auto;
+}
+
+@media (max-width: 768px) {
+    .imprensa-patrocinios {
+        gap: 10px 14px;
+    }
+
+    .imprensa-patrocinios img {
+        height: calc(var(--h, 28px) * 0.75);
+    }
+}
+
 /* Patrocinadores e parceiros */
 
 .apoio {
